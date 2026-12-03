@@ -33,7 +33,9 @@ homebrew_casks:
     hooks:
       post:
         install_steps: |
-          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/meta"]
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/meta"]
+          end
 scoops:
   - name: meta-cli
     repository: {owner: jjuanrivvera, name: scoop-meta-cli, token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"}
