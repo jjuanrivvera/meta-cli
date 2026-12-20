@@ -2,6 +2,10 @@
 
 Read Page and post insights
 
+```
+meta pages insights [flags]
+```
+
 ### Options
 
 ```

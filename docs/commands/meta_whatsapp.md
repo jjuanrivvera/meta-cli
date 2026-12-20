@@ -2,6 +2,10 @@
 
 Manage WhatsApp Business Cloud API resources
 
+```
+meta whatsapp [flags]
+```
+
 ### Options
 
 ```

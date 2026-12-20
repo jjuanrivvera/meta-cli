@@ -2,6 +2,10 @@
 
 Moderate Page comments
 
+```
+meta pages comments [flags]
+```
+
 ### Options
 
 ```

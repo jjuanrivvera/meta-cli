@@ -2,6 +2,10 @@
 
 Generate automation safety policy from command annotations
 
+```
+meta agent [flags]
+```
+
 ### Options
 
 ```

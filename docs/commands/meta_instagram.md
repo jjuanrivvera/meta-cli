@@ -2,6 +2,10 @@
 
 Publish and manage Instagram professional accounts
 
+```
+meta instagram [flags]
+```
+
 ### Options
 
 ```

@@ -2,6 +2,10 @@
 
 Publish and manage Facebook Pages
 
+```
+meta pages [flags]
+```
+
 ### Options
 
 ```

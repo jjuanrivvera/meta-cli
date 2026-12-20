@@ -2,6 +2,10 @@
 
 Manage WhatsApp app subscriptions
 
+```
+meta whatsapp apps [flags]
+```
+
 ### Options
 
 ```

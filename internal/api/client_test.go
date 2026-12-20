@@ -457,3 +457,9 @@ func TestAPIErrorHints(t *testing.T) {
 	}
 	assert.Equal(t, "abcd…", truncate("abcdefgh", 4))
 }
+
+func TestAPIErrorShowsMetaUserFacingDetails(t *testing.T) {
+	err := decodeAPIError(http.StatusForbidden, []byte(`{"error":{"message":"denied","code":200,"error_user_title":"Permission missing","error_user_msg":"Grant pages_manage_posts in App Review"}}`))
+	assert.Contains(t, err.Error(), "details: Permission missing: Grant pages_manage_posts in App Review")
+	assert.NotContains(t, (&APIError{StatusCode: http.StatusNotFound}).Error(), "details:")
+}

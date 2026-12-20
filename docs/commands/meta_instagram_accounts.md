@@ -2,6 +2,10 @@
 
 Discover the Instagram account linked to a Page
 
+```
+meta instagram accounts [flags]
+```
+
 ### Options
 
 ```

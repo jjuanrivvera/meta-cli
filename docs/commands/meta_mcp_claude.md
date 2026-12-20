@@ -6,6 +6,10 @@ Manage Claude Desktop MCP servers
 
 Manage MCP server configuration for Claude Desktop
 
+```
+meta mcp claude [flags]
+```
+
 ### Options
 
 ```

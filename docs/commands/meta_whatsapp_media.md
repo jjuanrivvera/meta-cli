@@ -2,6 +2,10 @@
 
 Manage WhatsApp media
 
+```
+meta whatsapp media [flags]
+```
+
 ### Options
 
 ```

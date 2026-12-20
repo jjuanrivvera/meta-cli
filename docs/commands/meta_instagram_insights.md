@@ -2,6 +2,10 @@
 
 Read Instagram account and media insights
 
+```
+meta instagram insights [flags]
+```
+
 ### Options
 
 ```

@@ -2,6 +2,10 @@
 
 Send WhatsApp messages
 
+```
+meta whatsapp send [flags]
+```
+
 ### Options
 
 ```

@@ -6,6 +6,10 @@ Manage VSCode MCP servers
 
 Manage MCP server configuration for Visual Studio Code
 
+```
+meta mcp vscode [flags]
+```
+
 ### Options
 
 ```

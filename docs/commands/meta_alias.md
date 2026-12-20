@@ -2,6 +2,10 @@
 
 Manage command aliases
 
+```
+meta alias [flags]
+```
+
 ### Options
 
 ```

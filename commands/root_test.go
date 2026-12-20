@@ -111,3 +111,17 @@ func TestEveryCommandRendersHelp(t *testing.T) {
 	}
 	walk(root)
 }
+
+func TestUnknownVerbInsideAGroupFails(t *testing.T) {
+	output, harness := testRoot(t)
+	harness.root.SetArgs([]string{"pages", "bogus"})
+	err := harness.root.Execute()
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), `unknown command "bogus"`)
+	assert.Contains(t, err.Error(), "meta pages")
+
+	output.Reset()
+	harness.root.SetArgs([]string{"pages"})
+	require.NoError(t, harness.root.Execute(), "a bare group still prints help")
+	assert.Contains(t, output.String(), "Available Commands")
+}

@@ -2,6 +2,10 @@
 
 Inspect and edit non-secret account settings
 
+```
+meta config [flags]
+```
+
 ### Options
 
 ```

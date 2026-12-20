@@ -6,6 +6,9 @@ import (
 	"strings"
 )
 
+// APIError is a failed Graph API response. When the body carries a Graph error
+// code, that code takes priority over the HTTP status for choosing the hint,
+// because Meta reuses a few statuses for unrelated failures.
 type APIError struct {
 	StatusCode int
 	Code       int
@@ -29,9 +32,17 @@ func (err *APIError) Error() string {
 	if err.TraceID != "" {
 		trace = "; fbtrace_id: " + err.TraceID
 	}
-	return fmt.Sprintf("Graph API error (%d/%d): %s%s; hint: %s", err.StatusCode, err.Code, message, trace, err.Hint())
+	// Meta's user-facing title/message (error_user_title/error_user_msg) is often the
+	// most actionable text in the response, e.g. which permission App Review is missing.
+	details := ""
+	if err.Details != "" {
+		details = "; details: " + err.Details
+	}
+	return fmt.Sprintf("Graph API error (%d/%d): %s%s%s; hint: %s", err.StatusCode, err.Code, message, details, trace, err.Hint())
 }
 
+// Hint returns the next step for the operator, keyed by Graph error code first and
+// HTTP status second.
 func (err *APIError) Hint() string {
 	switch {
 	case err.Code == 190 || err.StatusCode == 401:
@@ -78,6 +89,9 @@ func decodeAPIError(status int, body []byte) error {
 	}
 }
 
+// isThrottleCode reports the Graph API rate-limiting error codes: 4, 17, 32 and 613
+// (app, user, page and custom limits) and the 80000-series business-use-case limits.
+// Meta documents these on its rate-limiting reference page; extend the list there first.
 func isThrottleCode(code int) bool {
 	return code == 4 || code == 17 || code == 32 || code == 613 ||
 		(code >= 80000 && code <= 80009) || code == 80014

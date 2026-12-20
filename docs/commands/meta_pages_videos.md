@@ -2,6 +2,10 @@
 
 Manage resumable Page video uploads
 
+```
+meta pages videos [flags]
+```
+
 ### Options
 
 ```

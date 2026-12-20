@@ -2,6 +2,10 @@
 
 Inspect Instagram publishing limits
 
+```
+meta instagram limits [flags]
+```
+
 ### Options
 
 ```

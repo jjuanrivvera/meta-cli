@@ -2,6 +2,10 @@
 
 Manage Instagram media containers
 
+```
+meta instagram containers [flags]
+```
+
 ### Options
 
 ```

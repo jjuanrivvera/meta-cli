@@ -129,7 +129,25 @@ func NewRootCmd(deps Dependencies) *cobra.Command {
 	for _, registrar := range metaRegistrars {
 		registrar(root, options)
 	}
+	rejectUnknownVerbs(root)
 	return root
+}
+
+// rejectUnknownVerbs makes every command group fail on a mistyped verb. Cobra prints help
+// and exits 0 for a group that has subcommands but no Run, so a script with a typo such as
+// "meta pages lst" would otherwise succeed silently. The root already rejects them.
+func rejectUnknownVerbs(parent *cobra.Command) {
+	for _, child := range parent.Commands() {
+		if child.HasSubCommands() && !child.Runnable() {
+			child.RunE = func(command *cobra.Command, args []string) error {
+				if len(args) > 0 {
+					return fmt.Errorf("unknown command %q for %q; run '%s --help' for the available commands", args[0], command.CommandPath(), command.CommandPath())
+				}
+				return command.Help()
+			}
+		}
+		rejectUnknownVerbs(child)
+	}
 }
 
 func skipsCredentialPreflight(command *cobra.Command) bool {

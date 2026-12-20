@@ -2,6 +2,10 @@
 
 Manage WhatsApp Business Accounts
 
+```
+meta whatsapp accounts [flags]
+```
+
 ### Options
 
 ```

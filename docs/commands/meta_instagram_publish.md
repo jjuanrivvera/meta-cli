@@ -2,6 +2,10 @@
 
 Run composite Instagram publishing workflows
 
+```
+meta instagram publish [flags]
+```
+
 ### Options
 
 ```
