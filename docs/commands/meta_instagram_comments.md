@@ -2,6 +2,10 @@
 
 Moderate Instagram comments
 
+```
+meta instagram comments [flags]
+```
+
 ### Options
 
 ```

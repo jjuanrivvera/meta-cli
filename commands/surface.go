@@ -42,8 +42,10 @@ func init() {
 	})
 }
 
+// walkRunnable visits leaf operations only. Groups carry a RunE that rejects mistyped verbs
+// (see rejectUnknownVerbs), but they are not API operations and must stay out of the manifest.
 func walkRunnable(command *cobra.Command, visit func(*cobra.Command)) {
-	if command.Run != nil || command.RunE != nil {
+	if (command.Run != nil || command.RunE != nil) && !command.HasSubCommands() {
 		visit(command)
 	}
 	for _, child := range command.Commands() {

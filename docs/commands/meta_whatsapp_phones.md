@@ -2,6 +2,10 @@
 
 Inspect WhatsApp phone numbers
 
+```
+meta whatsapp phones [flags]
+```
+
 ### Options
 
 ```

@@ -6,6 +6,10 @@ MCP server management
 
 Manage MCP servers for AI assistants and code editors
 
+```
+meta mcp [flags]
+```
+
 ### Options
 
 ```

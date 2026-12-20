@@ -2,6 +2,10 @@
 
 Manage Page feed posts
 
+```
+meta pages posts [flags]
+```
+
 ### Options
 
 ```

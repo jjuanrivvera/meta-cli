@@ -6,6 +6,10 @@ Manage Cursor MCP servers
 
 Manage MCP server configuration for Cursor
 
+```
+meta mcp cursor [flags]
+```
+
 ### Options
 
 ```

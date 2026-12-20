@@ -2,6 +2,10 @@
 
 Inspect published Instagram media
 
+```
+meta instagram media [flags]
+```
+
 ### Options
 
 ```

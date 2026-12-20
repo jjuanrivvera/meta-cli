@@ -2,6 +2,10 @@
 
 Manage Page reels
 
+```
+meta pages reels [flags]
+```
+
 ### Options
 
 ```

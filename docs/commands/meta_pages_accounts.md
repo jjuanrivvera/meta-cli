@@ -2,6 +2,10 @@
 
 List Pages and derived Page tokens
 
+```
+meta pages accounts [flags]
+```
+
 ### Options
 
 ```

@@ -2,6 +2,10 @@
 
 Manage WhatsApp message templates
 
+```
+meta whatsapp templates [flags]
+```
+
 ### Options
 
 ```

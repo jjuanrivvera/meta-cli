@@ -2,6 +2,10 @@
 
 Manage Graph API credentials
 
+```
+meta auth [flags]
+```
+
 ### Options
 
 ```

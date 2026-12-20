@@ -2,6 +2,10 @@
 
 Manage Page photos
 
+```
+meta pages photos [flags]
+```
+
 ### Options
 
 ```
