@@ -25,4 +25,9 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - MCP tools and generated host safety policies based on command annotations.
 - Generated command documentation, release packaging, and local fake-server acceptance tests.
 
+### Fixed
+
+- `auth pages --save` now stores the token for Pages owned by a business portfolio. When
+  `/me/accounts` omits the Page, the command reads it directly, without `business_management`.
+
 [Unreleased]: https://github.com/jjuanrivvera/meta-cli/commits/main

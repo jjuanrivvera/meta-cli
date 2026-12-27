@@ -232,7 +232,18 @@ func newAuthPagesCmd(options *globalOptions) *cobra.Command {
 			}
 			pageToken := findPageToken(result, options.pageID)
 			if pageToken == "" {
-				return fmt.Errorf("page %q was not returned by /me/accounts", options.pageID)
+				// /me/accounts omits Pages owned by a business portfolio unless the token also has
+				// business_management; the Page itself still returns its token without that broad scope.
+				page, err := client.Read(command.Context(), options.pageID, url.Values{"fields": {"id,name,access_token"}})
+				if err != nil {
+					return fmt.Errorf("page %q was not returned by /me/accounts and could not be read directly: %w", options.pageID, err)
+				}
+				pageToken = findPageToken([]any{page}, options.pageID)
+				if pageToken == "" {
+					return fmt.Errorf("page %q was not returned by /me/accounts and returned no access token", options.pageID)
+				}
+				options.redactions = append(options.redactions, pageToken)
+				result = append(items, page)
 			}
 			credential, getErr := options.credentialFor(name)
 			if getErr != nil {

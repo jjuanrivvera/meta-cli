@@ -70,7 +70,8 @@ Credentials go to the operating-system keyring. On a headless system, an encrypt
 can be selected explicitly with `META_KEYRING_BACKEND=file` and a password supplied through
 `META_KEYRING_PASSWORD`; plaintext credentials are never written to configuration.
 The `auth pages --save` step derives and stores the Page access token that every `pages` command
-uses. Set `META_APP_SECRET` for one invocation or use `auth login --prompt-app-secret` when
+uses. It also works for Pages owned by a business portfolio, which Graph can omit from the Page
+list. Set `META_APP_SECRET` for one invocation or use `auth login --prompt-app-secret` when
 `appsecret_proof` is required; app secrets are never accepted as command-line values.
 
 Explore and publish:
