@@ -446,6 +446,8 @@ func TestAPIErrorHints(t *testing.T) {
 		hint  string
 	}{
 		{&APIError{StatusCode: http.StatusForbidden}, "permissions"},
+		{&APIError{StatusCode: http.StatusForbidden, Code: 4}, "rate limited"},
+		{&APIError{StatusCode: http.StatusBadRequest, Code: 190}, "meta auth login"},
 		{&APIError{StatusCode: http.StatusNotFound}, "object id"},
 		{&APIError{StatusCode: http.StatusTooManyRequests}, "rate limited"},
 		{&APIError{StatusCode: http.StatusBadGateway}, "server error"},
