@@ -55,6 +55,6 @@ func walkRunnable(command *cobra.Command, visit func(*cobra.Command)) {
 
 func manifestCommand(command *cobra.Command) bool {
 	path := strings.TrimPrefix(command.CommandPath(), command.Root().Name()+" ")
-	return strings.HasPrefix(path, "instagram ") || strings.HasPrefix(path, "pages ") ||
+	return strings.HasPrefix(path, "instagram ") || strings.HasPrefix(path, "pages ") || strings.HasPrefix(path, "messenger ") ||
 		strings.HasPrefix(path, "whatsapp ") || path == "auth debug" || path == "auth exchange"
 }

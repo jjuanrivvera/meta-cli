@@ -270,6 +270,26 @@ func (fake *fakeGraph) handler(writer http.ResponseWriter, request *http.Request
 		}
 		fake.whatsAppMessageSent = true
 		_, _ = io.WriteString(writer, `{"messaging_product":"whatsapp","messages":[{"id":"wamid.1"}]}`)
+	case request.Method == http.MethodGet && request.URL.Path == "/v26.0/page-1/conversations":
+		if request.URL.Query().Get("platform") != "messenger" {
+			graphError(writer, http.StatusBadRequest, 100, "platform must be messenger", "messenger-list")
+			return
+		}
+		_, _ = io.WriteString(writer, `{"data":[{"id":"t_1","participants":{"data":[{"id":"person-1"}]}}]}`)
+	case request.Method == http.MethodGet && request.URL.Path == "/v26.0/t_1/messages":
+		_, _ = io.WriteString(writer, `{"data":[{"id":"m_1","message":"Question","from":{"id":"person-1"}}]}`)
+	case request.Method == http.MethodPost && request.URL.Path == "/v26.0/page-1/messages":
+		body, ok := decodeJSON(writer, request)
+		if !ok {
+			return
+		}
+		recipient, _ := body["recipient"].(map[string]any)
+		message, _ := body["message"].(map[string]any)
+		if recipient["id"] != "person-1" || message["text"] != "Answer" || body["messaging_type"] != "RESPONSE" {
+			graphError(writer, http.StatusBadRequest, 100, "invalid Messenger reply", "messenger-reply")
+			return
+		}
+		_, _ = io.WriteString(writer, `{"recipient_id":"person-1","message_id":"m_2"}`)
 	default:
 		graphError(writer, http.StatusNotFound, 100, "Unsupported fake Graph request", "not-found")
 	}
@@ -277,7 +297,8 @@ func (fake *fakeGraph) handler(writer http.ResponseWriter, request *http.Request
 
 func (fake *fakeGraph) authorized(request *http.Request) bool {
 	expected := "Bearer fake-token"
-	if request.URL.Path == "/v26.0/page-1/feed" || request.URL.Path == "/v26.0/page-1/videos" || request.URL.Path == "/v26.0/video-1/thumbnails" {
+	if request.URL.Path == "/v26.0/page-1/feed" || request.URL.Path == "/v26.0/page-1/videos" || request.URL.Path == "/v26.0/video-1/thumbnails" ||
+		request.URL.Path == "/v26.0/page-1/conversations" || request.URL.Path == "/v26.0/t_1/messages" || request.URL.Path == "/v26.0/page-1/messages" {
 		expected = "Bearer page-token"
 	}
 	if strings.HasPrefix(request.URL.Path, "/ig-api-upload/") || strings.HasPrefix(request.URL.Path, "/video-upload/") {
@@ -526,6 +547,13 @@ func TestEndToEndStrictFakeGraph(t *testing.T) {
 	assert.Contains(t, output, "wamid.1")
 	assert.True(t, fake.whatsAppMediaUploaded)
 	assert.True(t, fake.whatsAppMessageSent)
+
+	output = runCLI(t, environment, "messenger", "conversations", "list", "-o", "json")
+	assert.Contains(t, output, "person-1")
+	output = runCLI(t, environment, "messenger", "messages", "list", "t_1", "-o", "json")
+	assert.Contains(t, output, "Question")
+	output = runCLI(t, environment, "messenger", "reply", "person-1", "--message", "Answer", "-o", "json")
+	assert.Contains(t, output, "m_2")
 
 	joined := strings.Join(fake.requests, "\n")
 	assert.NotContains(t, joined, "graph.facebook.com")

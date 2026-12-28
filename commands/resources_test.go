@@ -49,6 +49,8 @@ func TestResourceCommandsDryRun(t *testing.T) {
 		{"pages", "reels", "finish", "--video-id", "video-1"}, {"pages", "reels", "publish", "--video", mediaPath},
 		{"pages", "comments", "list", "post-1"}, {"pages", "comments", "reply", "comment-1", "--message", "Reply"}, {"pages", "comments", "hide", "comment-1"}, {"pages", "comments", "delete", "comment-1"},
 		{"pages", "insights", "page", "--metrics", "page_metric"}, {"pages", "insights", "post", "post-1", "--metrics", "post_metric"},
+		{"messenger", "conversations", "list"}, {"messenger", "messages", "list", "t_1"}, {"messenger", "messages", "get", "m_1"},
+		{"messenger", "reply", "person-1", "--message", "Reply"},
 		{"whatsapp", "accounts", "list"}, {"whatsapp", "accounts", "get"}, {"whatsapp", "phones", "list"}, {"whatsapp", "phones", "get"},
 		{"whatsapp", "templates", "list"}, {"whatsapp", "templates", "get", "template-1"},
 		{"whatsapp", "templates", "create", "--name", "order_ready", "--components", `[{"type":"BODY","text":"Ready"}]`},

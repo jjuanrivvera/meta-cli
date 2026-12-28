@@ -1,7 +1,7 @@
 # meta
 
-`meta` is one command-line client for Instagram publishing, Facebook Pages, and WhatsApp
-Business. It provides typed resource commands, multi-account configuration, safe dry runs,
+`meta` is one command-line client for Instagram publishing, Facebook Pages, Messenger
+conversations, and WhatsApp Business. It provides typed resource commands, multi-account configuration, safe dry runs,
 resilient uploads, cursor pagination, and machine-readable output.
 
 ## Start here
@@ -14,7 +14,7 @@ meta pages posts list --account work --all
 ```
 
 Use the [command reference](commands/meta.md) for every command and flag. The
-[workflow guide](workflows.md) covers common publishing tasks.
+[workflow guide](workflows.md) covers common publishing and messaging tasks.
 
 ## Safety defaults
 

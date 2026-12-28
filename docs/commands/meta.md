@@ -4,7 +4,7 @@ Publish and manage Meta business content
 
 ### Synopsis
 
-meta manages Instagram publishing, Facebook Pages, and WhatsApp Business through one Graph API client.
+meta manages Instagram publishing, Facebook Pages, Messenger conversations, and WhatsApp Business through one Graph API client.
 
 ### Examples
 
@@ -51,6 +51,7 @@ meta manages Instagram publishing, Facebook Pages, and WhatsApp Business through
 * [meta init](meta_init.md)	 - Configure an account and store its credential
 * [meta instagram](meta_instagram.md)	 - Publish and manage Instagram professional accounts
 * [meta mcp](meta_mcp.md)	 - MCP server management
+* [meta messenger](meta_messenger.md)	 - Read and answer Page conversations in Messenger
 * [meta pages](meta_pages.md)	 - Publish and manage Facebook Pages
 * [meta update](meta_update.md)	 - Install the latest checksum-verified release
 * [meta version](meta_version.md)	 - Print build version information

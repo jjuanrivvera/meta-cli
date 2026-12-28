@@ -81,7 +81,7 @@ func NewRootCmd(deps Dependencies) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "meta",
 		Short:         "Publish and manage Meta business content",
-		Long:          "meta manages Instagram publishing, Facebook Pages, and WhatsApp Business through one Graph API client.",
+		Long:          "meta manages Instagram publishing, Facebook Pages, Messenger conversations, and WhatsApp Business through one Graph API client.",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		Example:       "  meta pages posts list --page-id 123\n  meta instagram publish reel --instagram-id 456 --video ./reel.mp4 --dry-run\n  meta whatsapp send text --phone-id 789 --to 15551234567 --message 'Hello'",
@@ -208,8 +208,9 @@ func (options *globalOptions) clientForCommand(command *cobra.Command) (*api.Cli
 	stored, _ := options.deps.Store.Get(name)
 	options.redactions = options.redactions[:0]
 	options.addCredentialRedactions(account, stored, credential)
-	pageOperation := command != nil && strings.HasPrefix(command.CommandPath(), "meta pages ") &&
-		!strings.HasPrefix(command.CommandPath(), "meta pages accounts ")
+	pageOperation := command != nil && (strings.HasPrefix(command.CommandPath(), "meta messenger ") ||
+		(strings.HasPrefix(command.CommandPath(), "meta pages ") &&
+			!strings.HasPrefix(command.CommandPath(), "meta pages accounts ")))
 	token := credential.Token
 	if pageOperation {
 		token = credential.PageToken

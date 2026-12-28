@@ -10,6 +10,9 @@
     "https://developers.facebook.com/documentation/video-api/guides/publishing",
     "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
     "https://developers.facebook.com/docs/graph-api/reference/page/insights/",
+    "https://developers.facebook.com/docs/messenger-platform/conversations",
+    "https://developers.facebook.com/docs/graph-api/reference/conversation/",
+    "https://developers.facebook.com/docs/messenger-platform/send-messages",
     "https://github.com/facebook/openapi/blob/main/business-messaging-api_v23.0.yaml"
   ],
   "operations": [
@@ -60,6 +63,10 @@
     {"id":"pages.comments.delete","method":"DELETE","path":"/{comment-id}","kind":"destructive","status":"implemented"},
     {"id":"pages.insights.page","method":"GET","path":"/{page-id}/insights","kind":"read","status":"implemented"},
     {"id":"pages.insights.post","method":"GET","path":"/{page-post-id}/insights","kind":"read","status":"implemented"},
+    {"id":"messenger.conversations.list","method":"GET","path":"/{page-id}/conversations","kind":"read","status":"implemented"},
+    {"id":"messenger.messages.list","method":"GET","path":"/{conversation-id}/messages","kind":"read","status":"implemented"},
+    {"id":"messenger.messages.get","method":"GET","path":"/{message-id}","kind":"read","status":"implemented"},
+    {"id":"messenger.reply","method":"POST","path":"/{page-id}/messages","action":"messaging_type=RESPONSE","kind":"write","status":"implemented"},
     {"id":"whatsapp.accounts.list","method":"GET","path":"/{business-id}/owned_whatsapp_business_accounts","kind":"read","status":"implemented"},
     {"id":"whatsapp.accounts.get","method":"GET","path":"/{waba-id}","kind":"read","status":"implemented"},
     {"id":"whatsapp.phones.list","method":"GET","path":"/{waba-id}/phone_numbers","kind":"read","status":"implemented"},

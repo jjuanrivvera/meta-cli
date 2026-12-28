@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/jjuanrivvera/meta-cli)
 
-**Publish and manage Instagram, Facebook Pages, and WhatsApp Business from one command line.**
+**Publish and manage Instagram, Facebook Pages, Messenger, and WhatsApp Business from one command line.**
 
 [Documentation](https://jjuanrivvera.github.io/meta-cli/) · [Command reference](https://jjuanrivvera.github.io/meta-cli/commands/meta/)
 
@@ -69,10 +69,11 @@ meta doctor --account work
 Credentials go to the operating-system keyring. On a headless system, an encrypted file backend
 can be selected explicitly with `META_KEYRING_BACKEND=file` and a password supplied through
 `META_KEYRING_PASSWORD`; plaintext credentials are never written to configuration.
-The `auth pages --save` step derives and stores the Page access token that every `pages` command
-uses. It also works for Pages owned by a business portfolio, which Graph can omit from the Page
-list. Set `META_APP_SECRET` for one invocation or use `auth login --prompt-app-secret` when
-`appsecret_proof` is required; app secrets are never accepted as command-line values.
+The `auth pages --save` step derives and stores the Page access token that every `pages` and
+`messenger` command uses. It also works for Pages owned by a business portfolio, which Graph can
+omit from the Page list. Set `META_APP_SECRET` for one invocation or use
+`auth login --prompt-app-secret` when `appsecret_proof` is required; app secrets are never
+accepted as command-line values.
 
 Explore and publish:
 
@@ -84,6 +85,14 @@ SCHEDULED_AT=$(date -u -v+1H +%s 2>/dev/null || date -u -d '+1 hour' +%s)
 meta pages posts create --account work --message "Coming soon" \
   --published=false --scheduled-at "$SCHEDULED_AT" --dry-run
 meta whatsapp templates list --account work -o json
+```
+
+Read and answer a Page's Messenger conversations:
+
+```sh
+meta messenger conversations list --account work --limit 10 -o json
+meta messenger messages list CONVERSATION_ID --account work -o json
+meta messenger reply PERSON_ID --account work --message "Thanks for writing!" --dry-run
 ```
 
 All API operations support deterministic `table`, `json`, `yaml`, `csv`, and `id` output. Use
