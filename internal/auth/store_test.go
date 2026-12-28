@@ -82,7 +82,11 @@ func TestStoreSelectionAndHelpers(t *testing.T) {
 func TestDefaultFileStoreUsesConfigDirectory(t *testing.T) {
 	configRoot := t.TempDir()
 	workingDirectory := t.TempDir()
-	t.Setenv("XDG_CONFIG_HOME", configRoot)
+	// os.UserConfigDir reads a different variable on each platform; without all three, this
+	// test uses the developer's real configuration directory.
+	t.Setenv("HOME", configRoot)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(configRoot, ".config"))
+	t.Setenv("AppData", filepath.Join(configRoot, "AppData"))
 	t.Setenv(backendEnv, "file")
 	t.Setenv(passwordEnv, "correct horse battery staple")
 

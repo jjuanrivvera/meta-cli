@@ -30,7 +30,12 @@ func TestLoadMissingAndPath(t *testing.T) {
 	value, err := Load(missing)
 	require.NoError(t, err)
 	assert.Empty(t, value.Accounts)
-	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	home := t.TempDir()
+	// os.UserConfigDir reads a different variable on each platform; without all three, this
+	// test uses the developer's real configuration directory.
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
+	t.Setenv("AppData", filepath.Join(home, "AppData"))
 	path, err := Path()
 	require.NoError(t, err)
 	configDirectory, err := os.UserConfigDir()

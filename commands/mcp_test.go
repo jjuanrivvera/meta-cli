@@ -35,7 +35,12 @@ func TestMCPFileConfinementRejectsEscapesAndSymlinks(t *testing.T) {
 	root := t.TempDir()
 	canonicalRoot, err := filepath.EvalSymlinks(root)
 	require.NoError(t, err)
-	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	home := t.TempDir()
+	// os.UserConfigDir reads a different variable on each platform; without all three, this
+	// test uses the developer's real configuration directory.
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
+	t.Setenv("AppData", filepath.Join(home, "AppData"))
 	t.Setenv("META_KEYRING_BACKEND", "file")
 	t.Setenv("META_KEYRING_PASSWORD", "test")
 	inside := filepath.Join(root, "inside.mp4")

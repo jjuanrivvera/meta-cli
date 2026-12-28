@@ -456,6 +456,18 @@ func assertGraphFailure(t *testing.T, response *http.Response, status int) {
 	assert.NotEmpty(t, envelope.Error.TraceID)
 }
 
+// isolatedConfigEnvironment keeps the CLI out of the developer's real configuration directory.
+// os.UserConfigDir reads a different variable on each platform, so all three are set.
+func isolatedConfigEnvironment(t *testing.T) []string {
+	t.Helper()
+	home := t.TempDir()
+	return []string{
+		"HOME=" + home,
+		"XDG_CONFIG_HOME=" + filepath.Join(home, ".config"),
+		"AppData=" + filepath.Join(home, "AppData"),
+	}
+}
+
 func TestEndToEndStrictFakeGraph(t *testing.T) {
 	fake := &fakeGraph{}
 	server := httptest.NewServer(http.HandlerFunc(fake.handler))
@@ -470,8 +482,8 @@ func TestEndToEndStrictFakeGraph(t *testing.T) {
 		"META_BASE_URL=" + server.URL, "META_UPLOAD_URL=" + server.URL,
 		"META_INSTAGRAM_ID=ig-1", "META_PAGE_ID=page-1", "META_WABA_ID=waba-1",
 		"META_PHONE_ID=phone-1", "META_BUSINESS_ID=business-1", "NO_COLOR=1",
-		"XDG_CONFIG_HOME=" + t.TempDir(),
 	}
+	environment = append(environment, isolatedConfigEnvironment(t)...)
 
 	output, exitCode := runCLIExit(t, environment, "instagram", "publish", "reel", "--video", mediaPath, "--cover-url", "https://cdn.example/cover.jpg", "--caption", "Launch", "--first-comment", "First", "--poll-interval", "1ms", "-o", "json")
 	assert.Equal(t, 2, exitCode, output)
@@ -564,8 +576,8 @@ func TestMCPExecutesConfinedSubprocessesWithoutCredentialLeaks(t *testing.T) {
 		"META_PAGE_ID=page-1",
 		"META_INSTAGRAM_ID=ig-1",
 		"META_WABA_ID=waba-1",
-		"XDG_CONFIG_HOME="+t.TempDir(),
 	)
+	process.Env = append(process.Env, isolatedConfigEnvironment(t)...)
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	client := mcp.NewClient(&mcp.Implementation{Name: "meta-e2e", Version: "1.0.0"}, nil)
