@@ -67,6 +67,7 @@ release:
   github: {owner: jjuanrivvera, name: meta-cli}
   prerelease: auto
 changelog:
+  use: github
   groups:
     - {title: Features, regexp: '^.*?feat(\(.+\))??!?:.+$', order: 0}
     - {title: Fixes, regexp: '^.*?fix(\(.+\))??!?:.+$', order: 1}
