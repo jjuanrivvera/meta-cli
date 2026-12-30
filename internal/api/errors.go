@@ -44,15 +44,23 @@ func (err *APIError) Error() string {
 // Hint returns the next step for the operator, keyed by Graph error code first and
 // HTTP status second.
 func (err *APIError) Hint() string {
+	// Graph codes are matched before HTTP statuses: Meta reports throttling as HTTP 403 with
+	// code 4/17/32/613, and a status-first switch would send a rate-limited user to App Review.
 	switch {
-	case err.Code == 190 || err.StatusCode == 401:
+	case err.Code == 190:
 		return "run meta auth login and verify the token has not expired"
-	case err.Code == 10 || err.Code == 200 || err.StatusCode == 403:
+	case isThrottleCode(err.Code):
+		return "rate limited; reduce request volume and wait before retrying"
+	case err.Code == 10 || err.Code == 200:
+		return "check the app review status and permissions for this account"
+	case err.StatusCode == 401:
+		return "run meta auth login and verify the token has not expired"
+	case err.StatusCode == 403:
 		return "check the app review status and permissions for this account"
 	case err.StatusCode == 404:
 		return "verify the object id with the corresponding list command"
-	case isThrottleCode(err.Code) || err.StatusCode == 429:
-		return "rate limited; reduce request volume and retry after the indicated delay"
+	case err.StatusCode == 429:
+		return "rate limited; reduce request volume and wait before retrying"
 	case err.StatusCode >= 500:
 		return "server error; the failure is usually transient, so retry later"
 	default:
